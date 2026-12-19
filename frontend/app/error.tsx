@@ -1,0 +1,3 @@
+"use client";
+import Link from "next/link";
+export default function ErrorPage({reset}:{error:Error&{digest?:string};reset:()=>void}){return <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-4 p-8"><p className="text-warn">Something went wrong</p><h1 className="text-3xl font-semibold">This workspace could not load.</h1><p className="text-slate-400">Try again or return home. If the problem persists, check the local API and frontend logs.</p><button className="btn btn-primary" onClick={reset}>Try again</button><Link href="/" className="btn">Return home</Link></main>}

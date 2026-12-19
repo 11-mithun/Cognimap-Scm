@@ -1,0 +1,34 @@
+name: bosch
+display_name: "Bosch (India) (modelled on public information)"
+sector: auto_components_electronics
+currency: INR
+as_of: "2026-10-31"
+seed_companies: ["Bosch Limited (India)"]
+demand_site_types: [plant]
+products: ["Fuel injection system", "Starter motor", "Sensor module"]
+policy_schemes: [PLI_AUTO]
+broker_rate: 0.09
+counterfeit_rate: 0.05
+import_share: 0.30
+ports: [LOC059, LOC060, LOC065, LOC066, LOC072]
+sizes:
+  small:  {parts: 100,  suppliers: 50, warehouses: 3, mro_depots: 2, years: 1, tracked: 26}
+  medium: {parts: 450,  suppliers: 170, warehouses: 8, mro_depots: 4, years: 2, tracked: 95}
+  large:  {parts: 1750, suppliers: 500, warehouses: 16, mro_depots: 8, years: 3, tracked: 320}
+commodities:
+  steel:     {start: 58000, theta: 0.05, sigma: 0.030, jump_p: 0.004, jump: 0.12, unit: "INR/t"}
+  copper:    {start: 780000, theta: 0.04, sigma: 0.040, jump_p: 0.004, jump: 0.10, unit: "INR/t"}
+  aluminium: {start: 230000, theta: 0.04, sigma: 0.035, jump_p: 0.003, jump: 0.08, unit: "INR/t"}
+  silicon:   {start: 1900, theta: 0.06, sigma: 0.050, jump_p: 0.006, jump: 0.15, unit: "INR/kg"}
+  plastics:  {start: 110000, theta: 0.05, sigma: 0.030, jump_p: 0.003, jump: 0.07, unit: "INR/t"}
+categories:
+  - {name: semiconductors, nouns: [MCU, Power MOSFET, ASIC, Memory IC, Gate driver], share: .14, base_price: 650, sigma: 1.1, commodity: silicon, beta: .4, clusters: {XC01: .35, XC06: .3, XC02: .35}, single: [4, 2], crit: .9, lead: 90, hs: "8542"}
+  - {name: passives,       nouns: [Capacitor, Resistor, Inductor, Crystal], share: .12, base_price: 6, sigma: .8, commodity: copper, beta: .1, clusters: {XC01: .4, XC06: .3, XC02: .3}, single: [2, 3], crit: .45, lead: 40, hs: "8532"}
+  - {name: pcb,            nouns: [PCB assy, Flex PCB, Control board], share: .10, base_price: 850, sigma: .9, commodity: copper, beta: .25, clusters: {XC01: .4, XC06: .3, LOC098: .3}, single: [3, 2], crit: .7, lead: 30, hs: "8534"}
+  - {name: connectors,     nouns: [Connector, Terminal, Header], share: .08, base_price: 35, sigma: .7, commodity: copper, beta: .4, clusters: {XC01: .3, LOC102: .4, LOC098: .3}, single: [2, 3], crit: .4, lead: 20, hs: "8536"}
+  - {name: precision_machined, nouns: [Injector body, Plunger, Nozzle, Valve seat], share: .13, base_price: 420, sigma: .9, commodity: steel, beta: .35, clusters: {XC01: .35, LOC099: .25, LOC100: .2, XC03: .2}, single: [3, 3], crit: .8, lead: 21, hs: "8409"}
+  - {name: castings,       nouns: [Housing, Bracket, Cover], share: .09, base_price: 300, sigma: .8, commodity: aluminium, beta: .5, clusters: {LOC099: .4, LOC101: .3, XC01: .3}, single: [2, 3], crit: .5, lead: 18, hs: "7616"}
+  - {name: magnets_motor,  nouns: [Rotor, Stator, Magnet set, Commutator], share: .08, base_price: 540, sigma: .8, commodity: copper, beta: .45, clusters: {XC01: .4, LOC100: .3, XC03: .3}, single: [3, 2], crit: .7, lead: 35, hs: "8503"}
+  - {name: plastics,       nouns: [Housing, Cap, Grommet, Cable clip], share: .10, base_price: 22, sigma: .7, commodity: plastics, beta: .5, clusters: {LOC097: .3, XC01: .3, LOC100: .4}, single: [1, 4], crit: .3, lead: 12, hs: "3926"}
+  - {name: sensors,        nouns: [Pressure sensor, Speed sensor, Lambda sensor, MEMS unit], share: .09, base_price: 480, sigma: .9, commodity: silicon, beta: .25, clusters: {XC01: .4, XC06: .3, XC02: .3}, single: [3, 2], crit: .8, lead: 45, hs: "9026"}
+  - {name: assemblies,     nouns: [Pump assy, Starter assy, Injector assy, ECU assy], share: .07, base_price: 6800, sigma: .9, commodity: steel, beta: .15, clusters: {XC01: .4, LOC098: .3, XC03: .3}, single: [3, 2], crit: .85, lead: 28, hs: "8708"}

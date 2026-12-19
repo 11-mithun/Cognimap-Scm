@@ -1,0 +1,32 @@
+name: flex
+display_name: "Flex India (electronics manufacturing services, modelled on public information)"
+sector: it_hardware_procurement
+currency: INR
+as_of: "2026-10-31"
+seed_companies: ["Flex (Flextronics Technologies India)"]
+demand_site_types: [plant]
+products: ["Server board assembly", "Network device build", "Consumer electronics build"]
+policy_schemes: [PLI_ELEC]
+broker_rate: 0.1
+counterfeit_rate: 0.05
+import_share: 0.5
+ports: [LOC059, LOC060, LOC065]
+sizes:
+  small:  {parts: 90,   suppliers: 36, warehouses: 3, mro_depots: 2, years: 1, tracked: 24}
+  medium: {parts: 400,  suppliers: 120, warehouses: 5, mro_depots: 3, years: 2, tracked: 90}
+  large:  {parts: 1400, suppliers: 300, warehouses: 10, mro_depots: 5, years: 3, tracked: 300}
+commodities:
+  silicon: {start: 1900, theta: 0.06, sigma: 0.050, jump_p: 0.006, jump: 0.15, unit: "INR/kg"}
+  copper:  {start: 780000, theta: 0.04, sigma: 0.040, jump_p: 0.004, jump: 0.10, unit: "INR/t"}
+  memory:  {start: 100, theta: 0.07, sigma: 0.060, jump_p: 0.008, jump: 0.18, unit: "index"}
+  plastics: {start: 110000, theta: 0.05, sigma: 0.030, jump_p: 0.003, jump: 0.07, unit: "INR/t"}
+categories:
+  - {name: semiconductors, nouns: [SoC, FPGA, PMIC, Transceiver IC], share: .16, base_price: 1400, sigma: 1.1, commodity: silicon, beta: .4, clusters: {XC01: .35, XC06: .35, XC02: .3}, single: [4, 2], crit: .9, lead: 100, hs: "8542"}
+  - {name: memory,        nouns: [DRAM, NAND, eMMC], share: .1, base_price: 800, sigma: .8, commodity: memory, beta: .7, clusters: {XC01: .4, XC06: .3, XC02: .3}, single: [3, 2], crit: .75, lead: 45, hs: "8473"}
+  - {name: passives,      nouns: [MLCC, Resistor array, Inductor, Crystal], share: .14, base_price: 5, sigma: .8, commodity: copper, beta: .1, clusters: {XC01: .4, XC06: .3, XC02: .3}, single: [2, 3], crit: .45, lead: 40, hs: "8532"}
+  - {name: pcb_bare,      nouns: [Multilayer PCB, HDI board, Flex PCB], share: .12, base_price: 380, sigma: .9, commodity: copper, beta: .3, clusters: {XC01: .4, XC06: .4, LOC098: .2}, single: [3, 2], crit: .7, lead: 25, hs: "8534"}
+  - {name: connectors,    nouns: [Board connector, FFC cable, Socket], share: .1, base_price: 30, sigma: .7, commodity: copper, beta: .4, clusters: {XC01: .3, XC02: .4, LOC098: .3}, single: [2, 3], crit: .4, lead: 20, hs: "8536"}
+  - {name: displays_optics, nouns: [LCD panel, Camera module, Optical transceiver], share: .1, base_price: 2200, sigma: 1.0, commodity: silicon, beta: .2, clusters: {XC06: .4, XC01: .3, XC02: .3}, single: [3, 2], crit: .7, lead: 50, hs: "9013"}
+  - {name: power,         nouns: [PSU, Battery pack, Charger module], share: .1, base_price: 650, sigma: .8, commodity: copper, beta: .3, clusters: {XC02: .4, LOC098: .3, XC01: .3}, single: [2, 3], crit: .6, lead: 30, hs: "8504"}
+  - {name: mechanicals,   nouns: [Chassis, Heat sink, Enclosure, Bracket], share: .14, base_price: 240, sigma: .7, commodity: plastics, beta: .45, clusters: {LOC098: .4, XC03: .3, LOC100: .3}, single: [1, 4], crit: .35, lead: 15, hs: "8473"}
+  - {name: packaging,     nouns: [Carton, Foam insert, Label], share: .04, base_price: 20, sigma: .5, commodity: plastics, beta: .3, clusters: {LOC098: .5, XC02: .5}, single: [1, 4], crit: .15, lead: 7, hs: "4819"}

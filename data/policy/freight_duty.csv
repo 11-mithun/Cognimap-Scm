@@ -1,0 +1,8 @@
+kind,key,value,note
+freight_inr_per_tkm,road,3.2,Assumption: heavy goods road freight INR per tonne-km (edit per company contract)
+freight_inr_per_tkm,rail,1.6,Assumption: rail freight INR per tonne-km
+freight_inr_per_tkm,sea,0.9,Assumption: sea freight INR per tonne-km (container)
+freight_inr_per_tkm,air,38.0,Assumption: air freight INR per tonne-km
+duty_pct,import,10.0,Assumption: blended basic customs duty on imported lots (verify per HS code)
+duty_pct,domestic,0.0,No customs duty on domestic supply
+unit_weight_t,default,0.002,Assumption: tonnes per unit when part weight unknown

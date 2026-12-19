@@ -1,0 +1,4 @@
+# Optional dense retrieval for the copilot (EMBEDDER=minilm or auto); the default TF-IDF path needs none of this.
+# sentence-transformers pulls in PyTorch (large download). Check with: python -m services.embed --check
+faiss-cpu>=1.8
+sentence-transformers>=3.0

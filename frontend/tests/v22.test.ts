@@ -1,0 +1,7 @@
+import {describe,it,expect} from 'vitest';
+import {journeyProgress,sceneColor,scenePose,PALETTE} from '../lib/journey';
+import {planQuotes,type Quote,type Constraints} from '../lib/quotePlanner';
+const quotes:Quote[]=[{name:'A',price:10,capacity:60,moq:10,days:10,risk:10,local:20,carbon:1},{name:'B',price:12,capacity:100,moq:10,days:10,risk:20,local:80,carbon:3},{name:'C',price:20,capacity:100,moq:10,days:10,risk:5,local:100,carbon:0}];
+const c:Constraints={demand:100,sources:2,maxDays:20,maxRisk:100,minLocal:0,maxShare:100,carbonPrice:0};
+describe('landing journey',()=>{it('holds each chapter then transitions symmetrically',()=>{expect(journeyProgress([100,200,300],-20)).toBe(0);expect(journeyProgress([100,200,300],120)).toBe(0);expect(journeyProgress([100,200,300],150)).toBeCloseTo(.5);expect(journeyProgress([100,200,300],500)).toBe(2);expect(sceneColor(0)).toBe(PALETTE[0]);expect(sceneColor(6)).toBe(PALETTE[6]);expect(scenePose(.5,0).scale).toBeCloseTo(scenePose(.5,1).scale);});});
+describe('offline quote lab',()=>{it('solves known integer optimum',()=>{expect(planQuotes(quotes,c)?.quantities).toEqual([60,40,0]);});it('enforces minimum localisation',()=>{expect(planQuotes(quotes,{...c,minLocal:60})?.local).toBeGreaterThanOrEqual(60);});it('honours risk, minimum source count and share',()=>{expect(planQuotes(quotes,{...c,maxRisk:9})).toBeNull();expect(planQuotes(quotes,{...c,maxShare:40})?.quantities.every(n=>n<=40)).toBe(true);});it('rejects unbounded demand',()=>{expect(()=>planQuotes(quotes,{...c,demand:1000})).toThrow();});});

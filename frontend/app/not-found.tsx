@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-4 p-8"><p className="text-accent">404 · Workspace unavailable</p><h1 className="text-3xl font-semibold">This page could not be found.</h1><p className="text-slate-400">The address may have changed. Return to the platform to continue.</p><Link href="/" className="btn btn-primary">Return home</Link></main>}

@@ -1,0 +1,5 @@
+mode,mean_kmph,sd_kmph,handling_hours,source
+road,42,8,2,Assumption for free-flow freight trucks; replaced by OSRM duration when available
+rail,38,6,12,Assumption for freight rail average incl. halts; learn per corridor when tracking data exists
+sea,30,5,36,Assumption container vessel average incl. port handling (nautical km/h)
+air,720,60,8,Assumption air cargo block speed + handling

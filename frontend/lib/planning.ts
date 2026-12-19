@@ -1,0 +1,7 @@
+import { distanceKm } from "./demo";
+export type GeoNode = {id:number;name:string;lat:number;lon:number;type?:string};
+export function affectedNodes(nodes:GeoNode[],center:[number,number],radius:number){return nodes.filter(n=>Number.isFinite(n.lat)&&Number.isFinite(n.lon)).map(n=>({...n,distance:distanceKm(center,[n.lat,n.lon])})).filter(n=>n.distance<=radius).sort((a,b)=>a.distance-b.distance);}
+// Normal approximation to independent daily demand. This is a user-assumption planning model, not ML.
+function normalCdf(x:number){const z=Math.abs(x);const t=1/(1+.2316419*z);const p=1-Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return x>=0?p:1-p;}
+export function stockoutProbability(stock:number,daily:number,days:number,dailySd:number){const mean=daily*days;const sd=dailySd*Math.sqrt(days);return sd===0?(stock<mean?1:0):Math.max(0,Math.min(1,1-normalCdf((stock-mean)/sd)));}
+export function stressEstimate(input:{baseCost:number;baseCarbon:number;baseService:number;steelShare:number;steelShock:number;delayDays:number;demandSpike:number;outageShare:number}){const i=input;const demand=1+i.demandSpike/100;const disruption=Math.min(1,i.outageShare/100+i.delayDays/30);return {cost:i.baseCost*demand*(1+i.steelShare/100*i.steelShock/100+disruption*.2),carbon:i.baseCarbon*demand*(1+disruption*.1),service:Math.max(0,Math.min(100,i.baseService*(1-disruption)/Math.max(1,demand)))};}

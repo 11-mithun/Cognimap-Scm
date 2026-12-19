@@ -1,0 +1,85 @@
+{
+ "note": "Rendered on /credits and the footer. All 3D model licences confirmed on live source pages: truck (jairobman) and transformer (rhcreations) confirmed CC Attribution 2026-11; ship (Innerscene Corp) confirmed CC0 1.0; container (knitro_vedant), warehouse (Nicholas-3D), chip (arsdever) and engine (blenderbirb) confirmed CC Attribution on live Sketchfab pages 2026-12-04.",
+ "credits": [
+  {
+   "id": "truck",
+   "title": "DAV Container Truck - Realistic Model",
+   "author": "jairobman",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://sketchfab.com/3d-models/dav-container-truck-realistic-model-94e20c1da2ed48a895a8dc4d8c86cfd9",
+   "changes": "Compressed; textures resized; manufacturer logo and trailer markings replaced with generic marks",
+   "verified": "2026-11 live Sketchfab page: author jairobman, licence CC Attribution"
+  },
+  {
+   "id": "container",
+   "title": "Truck Container Pack Low-poly ASIA",
+   "author": "knitro_vedant (file metadata: knitro_builds)",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://sketchfab.com/3d-models/truck-container-pack-low-poly-asia-000b6d08ad7b4f4198dcab2790008553",
+   "changes": "Compressed; textures resized; shipping-line logos removed; materials renamed",
+   "verified": "2026-12-04 live Sketchfab page: author knitro_vedant, licence CC Attribution, published 15 Jan 2026"
+  },
+  {
+   "id": "ship",
+   "title": "Container Ship Loaded",
+   "author": "Innerscene Corp",
+   "licence": "CC0 1.0 (public domain, credit not required)",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.innerscene.com/tools/library/3d-parts/container-ship-loaded-5ee3b06d",
+   "changes": "Compressed; geometry lightly simplified"
+  },
+  {
+   "id": "warehouse",
+   "title": "Warehouse FBX Model Free",
+   "author": "Nicholas-3D",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://sketchfab.com/3d-models/warehouse-fbx-model-free-daa7fd3ff88945298d00045ca40a4c03",
+   "changes": "Compressed; textures resized; geometry lightly simplified",
+   "verified": "2026-12-04 live Sketchfab page: author Nicholas-3D, licence CC Attribution",
+   "note": "A third party (max-and-mimbo on itch.io) sells a file named warehouse_fbx_model_free.glb for 1 AUD: confirm the Sketchfab licence page and do not source the file from that listing"
+  },
+  {
+   "id": "transformer",
+   "title": "Transformers",
+   "author": "rhcreations",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://sketchfab.com/3d-models/transformers-dc8b41f6657b42209b63d88d293b26dc",
+   "changes": "Compressed; textures resized; geometry lightly simplified",
+   "verified": "2026-11-09 live Sketchfab page: author rhcreations, licence CC Attribution, published 4 Feb 2022"
+  },
+  {
+   "id": "chip",
+   "title": "AMD Ryzen 5 7600 CPU chip (AM5 socket)",
+   "author": "arsdever",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://sketchfab.com/3d-models/amd-ryzen-5-7600-cpu-chip-am5-socket-a05c2732e0b847c2967e2c9282abd5f9",
+   "changes": "Compressed; processor branding and model text replaced with generic marking; lid and marking-plate base colour factors set to 0.75 / 0.80 and the marking texture re-graded (text lightened) so the markings stay legible under current three.js lighting",
+   "verified": "2026-12-04 live Sketchfab page: author arsdever, licence CC Attribution, published 8 Oct 2025"
+  },
+  {
+   "id": "engine",
+   "title": "Turbine | Turbofan Engine | Jet Engine",
+   "author": "blenderbirb",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://sketchfab.com/3d-models/turbine-turbofan-engine-jet-engine-74c6aceed86b4a41aaad3b93afc3e262",
+   "changes": "Geometry simplified (236k to 83k triangles); compressed",
+   "verified": "2026-12-04 live Sketchfab page: author blenderbirb, licence CC Attribution, published 21 Dec 2019"
+  },
+  {
+   "id": "font-inter",
+   "title": "Inter (variable)",
+   "author": "Rasmus Andersson and the Inter Project Authors",
+   "licence": "SIL Open Font License 1.1",
+   "licenceUrl": "https://openfontlicense.org/",
+   "source": "https://github.com/rsms/inter",
+   "changes": "None; served unmodified from the @fontsource-variable/inter package",
+   "verified": "2026-11-15 package licence field (OFL-1.1)"
+  }
+ ]
+}

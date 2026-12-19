@@ -1,0 +1,32 @@
+name: valeo
+display_name: "Valeo India (automotive electronics and thermal, modelled on public information)"
+sector: auto_components_electronics
+currency: INR
+as_of: "2026-10-31"
+seed_companies: ["Valeo India"]
+demand_site_types: [plant]
+products: ["Lighting module", "Thermal compressor", "Driver-assist sensor"]
+policy_schemes: [PLI_AUTO]
+broker_rate: 0.07
+counterfeit_rate: 0.04
+import_share: 0.28
+ports: [LOC059, LOC060, LOC065, LOC066]
+sizes:
+  small:  {parts: 90,   suppliers: 45, warehouses: 3, mro_depots: 2, years: 1, tracked: 24}
+  medium: {parts: 420,  suppliers: 150, warehouses: 6, mro_depots: 4, years: 2, tracked: 90}
+  large:  {parts: 1500, suppliers: 420, warehouses: 12, mro_depots: 6, years: 3, tracked: 300}
+commodities:
+  aluminium: {start: 230000, theta: 0.04, sigma: 0.035, jump_p: 0.003, jump: 0.08, unit: "INR/t"}
+  copper:    {start: 780000, theta: 0.04, sigma: 0.040, jump_p: 0.004, jump: 0.10, unit: "INR/t"}
+  plastics:  {start: 110000, theta: 0.05, sigma: 0.030, jump_p: 0.003, jump: 0.07, unit: "INR/t"}
+  silicon:   {start: 1900, theta: 0.06, sigma: 0.050, jump_p: 0.006, jump: 0.15, unit: "INR/kg"}
+categories:
+  - {name: led_optics,     nouns: [LED module, Lens, Reflector, Light guide], share: .16, base_price: 420, sigma: .9, commodity: plastics, beta: .3, clusters: {XC01: .35, XC06: .35, XC02: .3}, single: [3, 2], crit: .7, lead: 35, hs: "8539"}
+  - {name: semiconductors, nouns: [MCU, Driver IC, Power MOSFET], share: .12, base_price: 520, sigma: 1.1, commodity: silicon, beta: .4, clusters: {XC01: .4, XC06: .3, XC02: .3}, single: [4, 2], crit: .9, lead: 90, hs: "8542"}
+  - {name: heat_exchangers, nouns: [Evaporator, Condenser, Radiator core], share: .14, base_price: 2600, sigma: .8, commodity: aluminium, beta: .6, clusters: {LOC098: .4, LOC097: .3, LOC100: .3}, single: [2, 3], crit: .65, lead: 20, hs: "8419"}
+  - {name: compressor_parts, nouns: [Swash plate, Piston, Valve plate, Housing], share: .12, base_price: 700, sigma: .8, commodity: aluminium, beta: .5, clusters: {LOC098: .4, LOC101: .3, LOC099: .3}, single: [2, 3], crit: .7, lead: 18, hs: "8414"}
+  - {name: pcb_assy,      nouns: [PCB assy, Control board, Flex PCB], share: .12, base_price: 900, sigma: .9, commodity: copper, beta: .25, clusters: {XC01: .4, XC06: .4, XC02: .2}, single: [3, 2], crit: .75, lead: 30, hs: "8534"}
+  - {name: sensors,       nouns: [Ultrasonic sensor, Radar front-end, Camera module], share: .1, base_price: 1800, sigma: 1.0, commodity: silicon, beta: .2, clusters: {XC01: .4, XC06: .3, XC02: .3}, single: [3, 2], crit: .85, lead: 50, hs: "9026"}
+  - {name: plastics,      nouns: [Housing, Bezel, Cover, Clip], share: .12, base_price: 60, sigma: .7, commodity: plastics, beta: .5, clusters: {LOC097: .3, LOC100: .4, LOC102: .3}, single: [1, 4], crit: .3, lead: 12, hs: "3926"}
+  - {name: wiring,        nouns: [Harness, Connector, Terminal], share: .08, base_price: 150, sigma: .7, commodity: copper, beta: .4, clusters: {LOC097: .4, LOC098: .3, LOC102: .3}, single: [2, 3], crit: .45, lead: 14, hs: "8544"}
+  - {name: fasteners,     nouns: [Screw, Clip, Spring], share: .04, base_price: 8, sigma: .6, commodity: aluminium, beta: .2, clusters: {LOC099: .5, LOC098: .5}, single: [1, 4], crit: .25, lead: 8, hs: "7318"}

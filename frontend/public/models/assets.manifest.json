@@ -1,0 +1,87 @@
+{
+  "version": 2,
+  "basePath": "/models",
+  "creditsFile": "/assets.credits.json",
+  "assets": [
+    {
+      "id": "truck",
+      "type": "glb",
+      "path": "/models/truck.glb",
+      "scene": "predict",
+      "targetHeight": 3.5,
+      "fallback": "svg-truck",
+      "priority": "must",
+      "status": "received, branding removed"
+    },
+    {
+      "id": "container",
+      "type": "glb",
+      "path": "/models/container.glb",
+      "scene": "blind-spot",
+      "targetHeight": 2.6,
+      "fallback": "svg-box",
+      "priority": "must",
+      "status": "received, branding removed"
+    },
+    {
+      "id": "ship",
+      "type": "glb",
+      "path": "/models/ship.glb",
+      "scene": "sense",
+      "targetHeight": 12,
+      "fallback": "svg-ship",
+      "priority": "must",
+      "status": "received, CC0 confirmed"
+    },
+    {
+      "id": "warehouse", "envIntensity": 1,
+      "type": "glb",
+      "path": "/models/warehouse.glb",
+      "scene": "trust",
+      "targetHeight": 6,
+      "fallback": "svg-warehouse",
+      "priority": "must",
+      "status": "received"
+    },
+    {
+      "id": "transformer", "envIntensity": 1.8,
+      "type": "glb",
+      "path": "/models/transformer.glb",
+      "scene": "pack-swap",
+      "targetHeight": 5,
+      "fallback": "svg-generic",
+      "priority": "nice",
+      "status": "received"
+    },
+    {
+      "id": "chip",
+      "type": "glb",
+      "path": "/models/chip.glb",
+      "scene": "trust",
+      "targetHeight": 1,
+      "fallback": "svg-generic",
+      "priority": "nice",
+      "status": "received, branding removed"
+    },
+    {
+      "id": "engine", "envIntensity": 1,
+      "type": "glb",
+      "path": "/models/engine.glb",
+      "scene": "mro",
+      "targetHeight": 3,
+      "fallback": "svg-generic",
+      "priority": "nice",
+      "status": "received"
+    },
+    {
+      "id": "india_opening",
+      "type": "image",
+      "path": "/img/india-relief-interim.webp",
+      "scene": "opening",
+      "fallback": "maplibre-dark",
+      "priority": "nice",
+      "status": "interim",
+      "note": "replace with final GLB/video/2D map"
+    }
+  ]
+}

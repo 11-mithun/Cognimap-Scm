@@ -1,0 +1,11 @@
+param,value,note
+delay_cost_pct_per_day,0.004,Expected cost of one late day as share of order value (assumption; edit per company)
+criticality_multiplier,4.0,Extra impact weight for critical parts (stock-out risk) (assumption)
+reject_cost_multiplier,1.0,Cost of rejected share relative to order value (assumption)
+failure_loss_pct_of_spend,0.15,Loss when a supplier fails as share of its 90-day spend (assumption)
+carbon_price_inr_per_tco2e,2500,Internal carbon price used in sourcing comparisons (assumption)
+service_level_min,0.90,Newsvendor service level for lowest-criticality spares (policy parameter)
+service_level_max,0.99,Newsvendor service level for highest-criticality spares (policy parameter)
+late_threshold_days,2,Days beyond promise counted as late for OTIF
+transfer_radius_km,400,Max distance for inter-depot spare transfers
+expedite_premium_pct,0.25,Premium on emergency purchase of a spare

@@ -1,0 +1,34 @@
+name: daimler
+display_name: "Daimler India Commercial Vehicles (modelled on public information)"
+sector: commercial_vehicles
+currency: INR
+as_of: "2026-10-31"
+seed_companies: ["Daimler India Commercial Vehicles (DICV)", "Daimler / Mercedes-Benz Group (India)"]
+demand_site_types: [plant]
+products: ["Heavy-duty truck", "Tipper", "Bus chassis"]
+policy_schemes: [PLI_AUTO]
+broker_rate: 0.03
+counterfeit_rate: 0.02
+import_share: 0.12
+ports: [LOC059, LOC060, LOC061, LOC062, LOC065]
+sizes:
+  small:  {parts: 90,   suppliers: 45,  warehouses: 3,  mro_depots: 2, years: 1, tracked: 24}
+  medium: {parts: 420,  suppliers: 160, warehouses: 7,  mro_depots: 4, years: 2, tracked: 90}
+  large:  {parts: 1500, suppliers: 430, warehouses: 14, mro_depots: 6, years: 3, tracked: 300}
+commodities:
+  steel:     {start: 58000, theta: 0.05, sigma: 0.030, jump_p: 0.004, jump: 0.12, unit: "INR/t"}
+  aluminium: {start: 230000, theta: 0.04, sigma: 0.035, jump_p: 0.003, jump: 0.08, unit: "INR/t"}
+  copper:    {start: 780000, theta: 0.04, sigma: 0.040, jump_p: 0.003, jump: 0.09, unit: "INR/t"}
+  rubber:    {start: 160000, theta: 0.05, sigma: 0.030, jump_p: 0.002, jump: 0.07, unit: "INR/t"}
+  crude:     {start: 6500, theta: 0.06, sigma: 0.045, jump_p: 0.004, jump: 0.10, unit: "INR/bbl"}
+categories:
+  - {name: castings,    nouns: [Brake drum, Housing, Knuckle, Flywheel, Manifold], share: .14, base_price: 1800, sigma: .9, commodity: steel, beta: .55, clusters: {LOC099: .5, LOC101: .3, LOC098: .2}, single: [2, 3], crit: .65, lead: 18, hs: "7325"}
+  - {name: forgings,    nouns: [Crankshaft, Axle beam, Gear blank, Yoke], share: .10, base_price: 2600, sigma: .8, commodity: steel, beta: .5, clusters: {LOC098: .4, LOC100: .4, LOC106: .2}, single: [2, 3], crit: .7, lead: 20, hs: "7326"}
+  - {name: machined,    nouns: [Gear, Shaft, Bearing cap, Hub, Spindle], share: .14, base_price: 1200, sigma: .9, commodity: steel, beta: .3, clusters: {LOC098: .35, LOC097: .25, LOC099: .25, LOC100: .15}, single: [2, 4], crit: .6, lead: 14, hs: "8483"}
+  - {name: electronics, nouns: [ECU, Sensor, Relay, Display, Telematics unit], share: .12, base_price: 3200, sigma: 1.0, commodity: copper, beta: .12, clusters: {XC01: .3, XC06: .3, XC02: .2, LOC098: .2}, single: [3, 2], crit: .75, lead: 35, hs: "8537"}
+  - {name: harness,     nouns: [Wiring harness, Connector set, Cable assy], share: .08, base_price: 900, sigma: .7, commodity: copper, beta: .4, clusters: {LOC097: .4, LOC098: .3, LOC100: .3}, single: [2, 3], crit: .5, lead: 12, hs: "8544"}
+  - {name: rubber_plastics, nouns: [Hose, Seal, Bush, Mount, Bumper], share: .10, base_price: 300, sigma: .8, commodity: rubber, beta: .35, clusters: {LOC098: .3, LOC097: .3, LOC100: .2, LOC102: .2}, single: [2, 3], crit: .4, lead: 10, hs: "4016"}
+  - {name: sheet_metal, nouns: [Cab panel, Bracket, Chassis crossmember, Fender], share: .13, base_price: 1500, sigma: .8, commodity: steel, beta: .6, clusters: {LOC098: .4, LOC100: .3, XC03: .3}, single: [2, 3], crit: .45, lead: 10, hs: "7308"}
+  - {name: fasteners,   nouns: [Bolt, Nut, Stud, Clip, Washer], share: .07, base_price: 25, sigma: .6, commodity: steel, beta: .5, clusters: {LOC099: .3, LOC101: .3, LOC098: .4}, single: [1, 4], crit: .3, lead: 7, hs: "7318"}
+  - {name: fluids,      nouns: [Coolant, Gear oil, Brake fluid, Grease], share: .05, base_price: 400, sigma: .5, commodity: crude, beta: .5, clusters: {XC07: .5, LOC107: .5}, single: [1, 4], crit: .35, lead: 8, hs: "2710"}
+  - {name: assemblies,  nouns: [Axle assy, Transmission assy, Cab assy, Radiator assy], share: .07, base_price: 24000, sigma: .9, commodity: steel, beta: .25, clusters: {LOC098: .5, LOC100: .3, LOC097: .2}, single: [3, 2], crit: .85, lead: 25, hs: "8708"}

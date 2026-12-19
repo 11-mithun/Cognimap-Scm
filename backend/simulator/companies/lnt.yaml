@@ -1,0 +1,33 @@
+name: lnt
+display_name: "Larsen & Toubro (heavy engineering and defence, modelled on public information)"
+sector: heavy_engineering_defence
+currency: INR
+as_of: "2026-10-31"
+seed_companies: ["Larsen & Toubro"]
+demand_site_types: [plant]
+products: ["Pressure vessel", "Modular fabrication", "Defence platform assembly"]
+policy_schemes: [DAP_OFFSET, PIL]
+project_demand: true
+broker_rate: 0.03
+counterfeit_rate: 0.02
+import_share: 0.18
+ports: [LOC059, LOC060, LOC061, LOC065, LOC066]
+sizes:
+  small:  {parts: 90,   suppliers: 42, warehouses: 3,  mro_depots: 3, years: 1, tracked: 24}
+  medium: {parts: 400,  suppliers: 150, warehouses: 6, mro_depots: 5, years: 2, tracked: 90}
+  large:  {parts: 1300, suppliers: 400, warehouses: 12, mro_depots: 8, years: 3, tracked: 300}
+commodities:
+  steel:     {start: 58000, theta: 0.05, sigma: 0.030, jump_p: 0.004, jump: 0.12, unit: "INR/t"}
+  alloy:     {start: 310000, theta: 0.05, sigma: 0.035, jump_p: 0.003, jump: 0.10, unit: "INR/t"}
+  copper:    {start: 780000, theta: 0.04, sigma: 0.040, jump_p: 0.003, jump: 0.09, unit: "INR/t"}
+  aluminium: {start: 230000, theta: 0.04, sigma: 0.035, jump_p: 0.003, jump: 0.08, unit: "INR/t"}
+categories:
+  - {name: plates_sections, nouns: [Steel plate, Section beam, Clad plate], share: .16, base_price: 62000, sigma: .8, commodity: steel, beta: .75, clusters: {LOC103: .35, LOC104: .35, LOC105: .3}, single: [2, 3], crit: .7, lead: 30, hs: "7208"}
+  - {name: forgings,       nouns: [Shell forging, Nozzle forging, Ring forging], share: .12, base_price: 90000, sigma: .9, commodity: alloy, beta: .55, clusters: {LOC098: .3, LOC100: .4, XC05: .3}, single: [3, 2], crit: .85, lead: 60, hs: "7326"}
+  - {name: valves_piping,  nouns: [Gate valve, Control valve, Flange set, Pipe spool], share: .14, base_price: 28000, sigma: .9, commodity: steel, beta: .35, clusters: {LOC106: .3, LOC098: .35, XC04: .35}, single: [2, 3], crit: .7, lead: 35, hs: "8481"}
+  - {name: rotating,       nouns: [Pump, Compressor, Gearbox, Turbine casing], share: .1, base_price: 210000, sigma: .9, commodity: alloy, beta: .3, clusters: {XC05: .4, LOC100: .3, XC03: .3}, single: [3, 2], crit: .85, lead: 70, hs: "8413"}
+  - {name: electrical,     nouns: [Switchgear panel, MV cable, Transformer unit, Motor], share: .14, base_price: 54000, sigma: .9, commodity: copper, beta: .5, clusters: {XC05: .4, XC04: .3, XC01: .3}, single: [2, 3], crit: .65, lead: 40, hs: "8537"}
+  - {name: instrumentation, nouns: [Transmitter, Analyser, PLC card, Sensor], share: .1, base_price: 16000, sigma: 1.0, commodity: copper, beta: .12, clusters: {XC01: .4, XC02: .3, LOC100: .3}, single: [3, 2], crit: .7, lead: 45, hs: "9026"}
+  - {name: defence_electronics, nouns: [Radar module, Fire-control unit, Comms set], share: .06, base_price: 480000, sigma: 1.0, commodity: copper, beta: .1, clusters: {XC01: .6, XC02: .4}, single: [4, 2], crit: .95, lead: 90, hs: "8526"}
+  - {name: fasteners,      nouns: [Stud bolt, Nut, Gasket, Washer], share: .08, base_price: 120, sigma: .7, commodity: steel, beta: .45, clusters: {XC04: .4, LOC098: .3, LOC101: .3}, single: [1, 4], crit: .3, lead: 10, hs: "7318"}
+  - {name: coatings_consumables, nouns: [Welding electrode, Paint system, Insulation], share: .1, base_price: 3800, sigma: .6, commodity: aluminium, beta: .2, clusters: {XC07: .5, LOC107: .5}, single: [1, 4], crit: .35, lead: 12, hs: "3208"}

@@ -1,0 +1,8 @@
+# Extra illustrative placement hubs (synthetic suppliers are placed around these). Not real facilities.
+- {code: XC01, name: "Bengaluru-Peenya electronics hub (illustrative)", city: Bengaluru, state: Karnataka, lat: 13.03, lon: 77.52}
+- {code: XC02, name: "Noida-Greater Noida electronics hub (illustrative)", city: Noida, state: Uttar Pradesh, lat: 28.55, lon: 77.40}
+- {code: XC03, name: "Aurangabad-Waluj industrial hub (illustrative)", city: Aurangabad, state: Maharashtra, lat: 19.88, lon: 75.34}
+- {code: XC04, name: "Ahmedabad-Sanand industrial hub (illustrative)", city: Sanand, state: Gujarat, lat: 22.99, lon: 72.38}
+- {code: XC05, name: "Vadodara-Halol engineering hub (illustrative)", city: Vadodara, state: Gujarat, lat: 22.35, lon: 73.45}
+- {code: XC06, name: "Sriperumbudur electronics hub (illustrative)", city: Sriperumbudur, state: Tamil Nadu, lat: 12.97, lon: 79.94}
+- {code: XC07, name: "Mumbai-Thane chemicals hub (illustrative)", city: Thane, state: Maharashtra, lat: 19.20, lon: 72.97}
